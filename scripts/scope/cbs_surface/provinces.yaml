@@ -1,0 +1,415 @@
+# İl Özel İdaresi (İÖİ) ArcGIS CBS — yol-yüzey çekim konfigürasyonu
+# ----------------------------------------------------------------------------
+# Bağımsız yüzey enstrümanı (asfalt/stabilize): Google staticDuration residual'ı
+# yüzey-körü; İÖİ KÖYDES yüzey envanteri (BSK/asfalt/stabilize...) idari ground-truth.
+#
+# Her il için:
+#   host/adaptor/service/layer : ArcGIS REST endpoint (adaptör il-il DEĞİŞİR)
+#   scheme : http | https (varsayılan https). Amasya yalnız http'de açık.
+#   status : clean | low_confidence -> run.py varsayılan hedefi (genel fetch+join hattı)
+#            recon                  -> yalnız adı verilince koşar, özet/figüre girmez
+#            external               -> uç nokta + ham veri burada belgeli, ama köy tablosu genel
+#                                      join.py ile DEĞİL `pipeline` alanındaki script ile üretilir
+#                                      (`analysis_csv`); run.py varsayılan hedefi değildir
+#            down | token_gated     -> veri yok (run.py --probe)
+#   surface_field/length_field : segment yüzey-kodu + uzunluk(km) alanı
+#   ilce_field/village_field   : ilçe + (varsa) köy adı alanı
+#   join : "name"  -> KOYADI var, isim-join
+#          "spatial"-> köy adı yok, en-yakın-köy mekânsal join (assign_km eşik)
+#   codemap : surface_code -> [label, paved_bool]
+#       paved   = asfalt-ailesi (asfalt,sathi,bsk,ssb,1.kat,2.kat,roadmix) + beton + parke
+#       unpaved = stabilize, tesviye, ham
+#   ⚠ YÜZEY KODLARI İL-İL FARKLI (özellikle Nevşehir/Erzincan'da 2 ve 5) — ayrı tut.
+#   seed_raw : deterministik reprodüksiyon için işlenmiş ham ESRI-JSON (glob destekli);
+#              fetch.py --live ile sunucudan yeniden çekilir, yoksa seed kullanılır.
+#   out_csv  : join.py'nin yazdığı köy-yüzey tablosu (cikti/ham/ altında, git'te)
+
+defaults:
+  assign_km: 2.5            # mekânsal-join en-yakın-köy eşiği (km)
+  max_seg_km: 50            # UZUNLUK outlier eşiği (üstü atılır)
+  out_sr: 4326
+  max_allowable_offset: 0.0008
+  user_agent: "Mozilla/5.0 (compatible; alevi-yol academic research)"
+  connect_timeout: 8
+  read_timeout: 30
+  oid_batch: 200            # OBJECTID IN(...) sayfa boyutu (<= maxRecordCount)
+
+provinces:
+
+  tokat:
+    name: Tokat
+    host: cbs.tokatozelidaresi.gov.tr
+    adaptor: /arcgis
+    service: WEBGIS/WEBGISKOYDESFACCESS/MapServer
+    layer: 54
+    surface_field: KPLMTP
+    length_field: GERCEKUZUNLUK
+    ilce_field: ILCE
+    village_field: KOYADI
+    join: name
+    geometry: false
+    status: clean
+    seed_raw: ["cikti/ham/tokat_yol_cbs/tokat_yolkaplama_raw.json"]
+    out_csv: cikti/ham/tokat_yol_cbs/tokat_village_surface.csv
+    # KPLMTP: 1Asfalt 2Stabilize 3Parke 4Beton 5Ham 6Tesviye 7-1.Kat 8-2.Kat 9BSK 10SSB
+    codemap:
+      1:  [bitumlu, true]
+      2:  [stabilize, false]
+      3:  [parke, true]
+      4:  [beton, true]
+      5:  [ham, false]
+      6:  [tesviye, false]
+      7:  [bitumlu, true]
+      8:  [bitumlu, true]
+      9:  [bitumlu, true]
+      10: [bitumlu, true]
+
+  sivas:
+    name: Sivas
+    host: cbs.sivasilozelidaresi.gov.tr
+    adaptor: /server
+    service: PORTAL/YOLAGI/FeatureServer
+    layer: 6                 # "Kontrol Kesim Numaralı Yollar"
+    surface_field: KAPLAMA
+    length_field: GERCEKUZUNLUK
+    ilce_field: null
+    village_field: null
+    join: spatial
+    geometry: true
+    status: clean
+    seed_raw: ["cikti/ham/sivas_yol_cbs/geom_*.json"]
+    out_csv: cikti/ham/sivas_yol_cbs/sivas_village_surface.csv
+    # KAPLAMA standart KÖYDES kodu (SSB/10 yok). asfalt-ailesi -> bitumlu
+    codemap:
+      1: [bitumlu, true]
+      2: [stabilize, false]
+      3: [parke, true]
+      4: [beton, true]
+      5: [ham, false]
+      6: [tesviye, false]
+      7: [bitumlu, true]
+      8: [bitumlu, true]
+      9: [bitumlu, true]
+
+  erzincan:
+    name: Erzincan
+    host: cbs.erzincanilozelidaresi.gov.tr
+    adaptor: /servergis
+    service: UYGULAMA/ULASIMBILGISISTEMI_NEW/MapServer
+    layer: 2                 # "Yol Ağları" (NITELIK)
+    surface_field: NITELIK
+    length_field: UZUNLUK
+    ilce_field: ILCEADI
+    village_field: null
+    join: spatial
+    geometry: true
+    status: clean
+    # L17 ISLEMGIS.YSY_YLKPLM (KOYID+KPLMTP, köy-bazlı temiz katman) TERCİH EDİLİR ama
+    # DB tarafı "User password has expired" (sunucu-içi kimlik) -> L2 NITELIK'e düşüldü.
+    note: "L17 YSY_YLKPLM köy-bazlı tercih; DB password expired (server-side) -> L2 spatial fallback"
+    # 2026-11-16: ULASIMBILGISISTEMI_NEW artık "Token Required" (499; 2026-11-18 yeniden teyit) -> bu giriş
+    # yalnız önbellek/seed'den yeniden üretilir, --live ÇALIŞMAZ. Köy-kimlikli katman eski (NEW olmayan)
+    # serviste açık: aşağıdaki `erzincan_koyid`. Analizde (havuz, 24b/31b/35) o kullanılır; L2 mekânsal
+    # ölçü ile korelasyonu r=.65.
+    superseded_by: erzincan_koyid
+    seed_raw: ["cikti/ham/nevsehir_erzincan_cbs/erz_geom.json"]
+    out_csv: cikti/ham/nevsehir_erzincan_cbs/erzincan_village_surface.csv
+    # ⚠ Erzincan kodu Tokat/Sivas'tan FARKLI: 2=parke(paved), 3=stabilize(unpaved)
+    codemap:
+      1:  [asfalt, true]
+      2:  [parke, true]
+      3:  [stabilize, false]
+      4:  [tesviye, false]
+      5:  [beton, true]
+      6:  [ham, false]
+      7:  [asfalt, true]
+      8:  [asfalt, true]
+      9:  [bsk, true]
+      10: [roadmix, true]
+
+  nevsehir:
+    name: Nevşehir
+    host: cbs.nevsehirozelidare.gov.tr
+    adaptor: /server
+    service: UYGULAMALAR/ULASIMBILGISISTEMI/MapServer
+    layer: 2
+    surface_field: NITELIK
+    length_field: UZUNLUK
+    ilce_field: ILCELER
+    village_field: null
+    join: spatial
+    geometry: true
+    status: low_confidence
+    # 13 Alevi köy, mekânsal-join median ~3.79km (kaba/dissolve geom), veri %90 sathi.
+    note: "DÜŞÜK GÜVEN: 13 Alevi köy, median ~3.79km, ~%90 sathi -> sadece yön göstergesi"
+    seed_raw: ["cikti/ham/nevsehir_erzincan_cbs/nev_geom.json"]
+    out_csv: cikti/ham/nevsehir_erzincan_cbs/nevsehir_village_surface.csv
+    # ⚠ Nevşehir kodu FARKLI: 2=sathi(paved), 5=parke(paved); 6=köyiçi -> hariç
+    codemap:
+      1: [asfalt, true]
+      2: [sathi, true]
+      3: [stabilize, false]
+      4: [tesviye, false]
+      5: [parke, true]
+      6: [null, null]
+
+  erzincan_koyid:
+    name: Erzincan
+    host: cbs.erzincanilozelidaresi.gov.tr
+    scheme: https
+    adaptor: /servergis
+    service: UYGULAMA/ULASIMBILGISISTEMI/MapServer      # eski (NEW olmayan) servis — açık
+    layer: 1                 # "Yol Kaplama" = ISLEMGIS.YSY_YLKPLM (+ YSY_YOLAGI join); alan adları tablo-önekli
+    surface_field: ISLEMGIS.YSY_YLKPLM.KPLMTP
+    length_field: ISLEMGIS.YSY_YLKPLM.KAPLAMAUZUNLUK    # METRE (km değil)
+    oid_field: ISLEMGIS.YSY_YLKPLM.OBJECTID
+    village_id_field: ISLEMGIS.YSY_YLKPLM.KOYID         # köy kimliği -> köy sınırı katmanındaki ID
+    ilce_field: null
+    village_field: null
+    village_polygons:        # panel köy noktası -> poligon -> KOYID (484/500 bağlandı; ad uyumu %96)
+      service: UYGULAMA/KOYBILGISISTEMI/MapServer
+      layer: 3
+      id_field: ID
+      name_field: NAME
+      ilce_field: ILCEAD
+    join: koyid              # genel join.py bu modu UYGULAMAZ -> pipeline
+    geometry: true
+    status: external
+    verified: "2026-11-18 (katman meta verisi http 200; 2026-11-16 çekim: 1.436 segment, 4.772 km)"
+    pipeline: notlar/hakem_kontrolleri_2026-11-14/24b_erzincan_koyid.py
+    seed_raw: ["cikti/ham/erzincan_ylkplm/erz_ylkplm_L1.json"]
+    village_polygons_raw: cikti/ham/erzincan_ylkplm/erz_koy_L3.json
+    analysis_csv: cikti/ham/erzincan_ylkplm/erzincan_koyid_surface.csv   # pct_paved_k (kodu bilinen km üzerinden)
+    out_csv: cikti/ham/erzincan_ylkplm/erzincan_koyid_surface_generic.csv  # genel hat yanlışlıkla koşarsa analiz dosyasını ezmesin
+    # ⚠ erz_koy_L3.json muhtar adı/telefonu içeriyor -> git / replication paketine KOYMA.
+    # Yüzey kodu boş: segmentlerin %30'u / km'nin %26'sı (Alevi/kontrol farksız, p=.71). Kayıt yılı çoğunlukla 2019.
+    note: "köy-kimlikli (mekânsal atama yok); Erzincan tek başına -16.8 pp (p=.13), havuzda kullanılan ölçü"
+    # Kod Erzincan L2 ile aynı aile: 2=parke(paved), 3=stabilize(unpaved)
+    codemap:
+      1:  [asfalt, true]
+      2:  [parke, true]
+      3:  [stabilize, false]
+      4:  [tesviye, false]
+      5:  [beton, true]
+      6:  [ham, false]
+      7:  [asfalt, true]
+      8:  [asfalt, true]
+      9:  [bsk, true]
+      10: [roadmix, true]
+
+  amasya:
+    name: Amasya
+    host: cbs.amasyaozelidare.gov.tr
+    scheme: http             # ⚠ yalnız http (port 80); https kapalı -> Haziran taraması "down" saymıştı
+    adaptor: /server
+    service: YOLBILGI/MapServer
+    layer: 6                 # YSY_YLKPLM (Tokat-tipi şema, alan adları küçük harf)
+    surface_field: kplmtp
+    length_field: GercekUzunlukj   # sunucudaki alan adı gerçekten böyle (sonda "j"); 20 uzunluğu geometriden hesaplar
+    oid_field: objectid
+    ilce_field: ilceadi      # %49 boş
+    village_field: koyadi    # %37 boş -> ad eşlemesi yetmez, mekânsal eşleme
+    road_type_field: yoltip  # "Köy içi yol" (2.345 segment) ana ölçüden hariç; bağlantı yolları ana ölçü
+    join: spatial            # 20: segment uzunluk-orta noktası -> en yakın PANEL köyü (<=2.5 km; medyan 0.66 km, %74 atandı)
+    geometry: true
+    status: external         # genel join.py farklı kural kullanır (tüm köşeler, köy içi ayrımı yok) -> pipeline
+    verified: "2026-11-18 (katman meta verisi http 200; 2026-11-16 çekim: 4.579 segment, 3.109 km; TR IP'den)"
+    pipeline: notlar/hakem_kontrolleri_2026-11-14/20_amasya_cbs.py
+    seed_raw: ["cikti/ham/amasya_yol_cbs/amasya_yolkaplama_raw.json"]
+    analysis_csv: cikti/ham/amasya_yol_cbs/amasya_village_surface.csv   # pct_paved_c (bağlantı yolları)
+    out_csv: cikti/ham/amasya_yol_cbs/amasya_village_surface_generic.csv  # genel hat yanlışlıkla koşarsa analiz dosyasını ezmesin
+    note: "239 köy (85 Alevi), 6 ilçe; ilçe içi -11.7 pp (p=.007; 6 küme -> wild p~.12)"
+    # KPLMTP (Erzincan ailesi): 1 Asfalt 2 Parke 3 Stabilize 4 Tesviye 5 Beton 6 Ham 7/8 1./2. kat 9 BSK 10 Roadmix
+    codemap:
+      1:  [bitumlu, true]
+      2:  [parke, true]
+      3:  [stabilize, false]
+      4:  [tesviye, false]
+      5:  [beton, true]
+      6:  [ham, false]
+      7:  [bitumlu, true]
+      8:  [bitumlu, true]
+      9:  [bitumlu, true]
+      10: [bitumlu, true]
+
+  corum:
+    name: Çorum
+    host: null              # public REST CBS YOK -> İÖİ vektör PDF haritaları
+    adaptor: null
+    join: pdf               # corum_pdf.py: PDF vektör çizgi-renk -> köy %asfalt
+    status: clean           # 176 Alevi köy = analiz-grade (ama PDF-digitize ölçüm hatası)
+    # 14 ilçe vektör PDF (Ocak-2024). Renk=yüzey: kırmızı Sathi/BSK=asfalt, yeşil Stabilize,
+    # turuncu Tesviye=unpaved; siyah(sınır/belediye) + açık-sarı(alan dolgusu) hariç. Köy
+    # etiketleri = düğüm; yol segmenti en yakın köy etiketine atanır (sayfa-uzayı, georef gerekmez).
+    note: "PDF-digitize; belt-KOMŞU, açık NULL/ters (+3.2pp) -> belt-çekirdeği DEĞİL; corum_pdf.py"
+    out_csv: cikti/ham/corum_yol_cbs/corum_village_surface.csv
+    codemap: {}            # renk-tabanlı sınıflama corum_pdf.py içinde
+
+  cankiri:
+    name: Çankırı
+    host: cbs.cankiriozelidare.gov.tr
+    adaptor: /server
+    service: Uygulamalar/Yol_Kaplama/MapServer
+    layer: 0                 # YSY_YLKPLM (Tokat-tarzı, public, KOYADI var)
+    surface_field: KPLMTP
+    length_field: GERCEKUZUNLUK
+    ilce_field: ILCE
+    village_field: KOYADI
+    join: name
+    geometry: false
+    status: recon          # extractable+belgeli ama treatment-kapsamı n=6 -> ana özet/figüre DAHİL DEĞİL
+    # 2026-06-25 keşif: Uygulamalar/Yol_Kaplama public, KPLMTP YolKaplamaTur domain'i
+    # Tokat şemasıyla AYNI + 11=ECSK. KOYADI %96 dolu -> isim-join. Veri TEMİZ ama
+    # projenin Alevi kapsamı ÇOK İNCE: 11 köyden yalnız 6'sı isimle eşleşti -> GAP +10.2pp
+    # (ters yön) AMA n=6 = YORUMLANAMAZ. Kaynak değerli, treatment-kapsamı yetersiz.
+    note: "DÜŞÜK GÜVEN: yalnız 6 Alevi köy eşleşti (n çok küçük), +10.2pp ters ama yorumlanamaz"
+    seed_raw: ["cikti/ham/cankiri_yol_cbs/cankiri_yolkaplama_raw.json"]
+    out_csv: cikti/ham/cankiri_yol_cbs/cankiri_village_surface.csv
+    codemap:
+      1:  [bitumlu, true]
+      2:  [stabilize, false]
+      3:  [parke, true]
+      4:  [beton, true]
+      5:  [ham, false]
+      6:  [tesviye, false]
+      7:  [bitumlu, true]
+      8:  [bitumlu, true]
+      9:  [bitumlu, true]
+      10: [bitumlu, true]
+      11: [bitumlu, true]      # ECSK (bitümlü sathi-tipi) -> paved
+
+  giresun:
+    name: Giresun
+    host: cbs.giresunilozelidare.gov.tr
+    adaptor: /arcgis
+    service: YOLSANATYAPI/YOLSANATYAPI/MapServer
+    layer: 4                 # "Yol Kaplama" (KPLMTP, polyline) — KOYDES public
+    surface_field: KPLMTP
+    length_field: null       # uzunluk alanı yok (sadece SHAPE.LEN) -> geometriden hesaplanır
+    ilce_field: null         # sadece ILCEID GUID -> mekânsal join
+    village_field: null
+    join: spatial
+    geometry: true
+    status: recon            # 8 Alevi köy (Şebinkarahisar/Çamoluk/Dereli iç-kuşak) -> betimsel
+    # 2026-06-25 keşif: YOLSANATYAPI servisi L4 "Yol Kaplama" public; 41.936 segment.
+    # Şebinkarahisar/Çamoluk = iç-Anadolu'ya komşu Türk-Alevi kuşağı (monogenic-doğu DEĞİL).
+    note: "keşif 2026-06-25; 8 Alevi köy (n küçük) -> recon; KaplamaTipi Erzincan-tarzı (2=parke,3=stabilize)"
+    seed_raw: ["cikti/ham/giresun_yol_cbs/giresun_yolkaplama_raw.json"]
+    out_csv: cikti/ham/giresun_yol_cbs/giresun_village_surface.csv
+    # ⚠ Giresun KaplamaTipi (Erzincan-tarzı): 2=parke(paved), 3=stabilize(unpaved)
+    codemap:
+      1:  [asfalt, true]
+      2:  [parke, true]
+      3:  [stabilize, false]
+      4:  [tesviye, false]
+      5:  [beton, true]        # Klasik Beton
+      6:  [ham, false]
+      7:  [asfalt, true]       # 1. Kat Asfalt
+      8:  [asfalt, true]       # 2. Kat Asfalt
+      9:  [bsk, true]
+      10: [beton, true]        # Silindirle Sıkıştırılmış Beton (RCC)
+
+  kars:
+    name: Kars
+    host: cbs.karsozelidare.gov.tr       # ⚠ bazı yerel DNS'ler çözmüyor (genel DNS: 88.247.155.183) -> 50_cbs_cek.py DoH'a düşer
+    scheme: https
+    adaptor: /arcgis
+    service: KOYDES/SAHA/MapServer       # herkese açık (2026-11-19); Haziran taraması "dns-only/down" saymıştı
+    layer: 19                # "Yol Kaplama" (KPLMTP + KOYID + KOYADI); L20 Yol Ağı (TIP: 6 = köy içi), L43 Köy sınırı
+    surface_field: KPLMTP
+    length_field: UZUNLUK_KM_
+    village_id_field: KOYID
+    village_field: KOYADI
+    ilce_field: ILCEADI
+    join: koyid              # panel köy noktası -> L43 poligonu -> KOYID (213/213; ad uyumu %99)
+    geometry: false
+    status: external
+    verified: "2026-11-19 (13.753 segment, 3.213 km; envanter yılı 2022; bağlantı yollarının %65'i stabilize)"
+    pipeline: notlar/hakem_kontrolleri_2026-11-14/51_kars_koy_yuzey.py     # çekim: 50_cbs_cek.py kars
+    seed_raw: ["cikti/ham/kars_yol_cbs/kars_yolkaplama_L19.json"]
+    analysis_csv: cikti/ham/kars_yol_cbs/kars_village_surface.csv          # pct_paved_c (bağlantı yolları, köy içi hariç)
+    out_csv: cikti/ham/kars_yol_cbs/kars_village_surface_generic.csv
+    note: "teyitli 11 Alevi köyünün 6'sında bağlantı yolu kaydı -> tek başına yorumlanamaz; havuz 4 il -10.8 -> 5 il -10.5 (wild .004)"
+    # KPLMTP (Erzincan ailesi): 1 Asfalt 2 Parke 3 Stabilize 4 Tesviye 5 Beton 6 Ham 7/8 1./2. kat 9 BSK 10 Roadmix
+    codemap:
+      1:  [bitumlu, true]
+      2:  [parke, true]
+      3:  [stabilize, false]
+      4:  [tesviye, false]
+      5:  [beton, true]
+      6:  [ham, false]
+      7:  [bitumlu, true]
+      8:  [bitumlu, true]
+      9:  [bitumlu, true]
+      10: [bitumlu, true]
+
+  afyon:
+    name: Afyonkarahisar
+    host: cbs.afyonozelidare.gov.tr      # genel DNS: 85.105.47.70
+    scheme: https
+    adaptor: /server
+    service: APPLICATION/KBK_Mobil/MapServer
+    layer: 8                 # AFGIS.KBK_ENVANTER: KÖY DÜZEYİ tablo (421 köy) — SICAKASFALT/SATHIKAPLAMA/STABILIZE/HAMYOL/PARKE/TOPLAMYOL
+    join: name               # köy adı + ilçe; segment yok
+    status: external         # ham veri çekildi (50_cbs_cek.py afyon), köy tablosu/analiz ÜRETİLMEDİ (panelde 11 Alevi köyü)
+    verified: "2026-11-19"
+    seed_raw: ["cikti/ham/afyon_yol_cbs/afyon_kbk_envanter_L8.json"]
+    note: "muhtar adı/telefonu alanları bilerek çekilmedi"
+    codemap: {}
+
+  sinop:
+    name: Sinop
+    host: cbs.sinopozelidare.gov.tr      # genel DNS: 212.156.89.178
+    scheme: https
+    adaptor: /arcgis
+    service: UYG/Mobil/MapServer
+    layer: 18                # "Yol Sanat Yapı Kaplama" (YLKPLMTPID, KYCD, GRCKUZNLK; 31.199 segment). Ayrıca KOYDES/KOYDESFACCESS L38 YOL (KAPLAMA)
+    join: koyid
+    status: external         # ham veri çekildi (50_cbs_cek.py sinop), analiz ÜRETİLMEDİ (panelde 9 Alevi köyü)
+    verified: "2026-11-19"
+    seed_raw: ["cikti/ham/sinop_yol_cbs/sinop_kaplama_L18.json"]
+    codemap: {}
+
+  # --- public veri bulunamayan / token-gated iller (dökümantasyon; fetch atlanır) ---
+  yozgat:
+    name: Yozgat
+    host: cbs.yozgatozelidare.gov.tr
+    adaptor: null
+    join: spatial
+    status: down
+    note: "2026-06-25 retry: DNS çözülüyor ama 80/443 PORT FİLTRELİ (connection timeout); periyodik retry (run.py --probe). 2026-11-16: http de kapalı. 2026-11-19 (TR IP, gece): 80/443 yine yanıtsız; kurum sitesi ana sayfası portal panosuna bağlıyor: /portal/apps/opsdashboard/index.html#/c1daa75cdc6c43608c33b98fbb7d3c2b (\"CBS YOL AĞI\") -> sunucu açılırsa /portal/sharing/rest/search?q=yol"
+    codemap: {}
+
+  adiyaman:
+    name: Adıyaman
+    host: cbs.adiyamanozelidare.gov.tr
+    adaptor: null
+    join: spatial
+    status: down
+    note: "2026-06-25 retry: DNS çözülüyor ama TLS handshake 'connection reset by peer'; periyodik retry (run.py --probe). 2026-11-16: http de kapalı."
+    codemap: {}
+
+  tunceli:
+    name: Tunceli
+    host: cbs.tunceliozelidare.gov.tr
+    adaptor: /servergis
+    join: spatial
+    status: token_gated
+    note: "KOYDES token-gated (499); UYGULAMA'da yol yok. Ayrıca monogenic-doğu (primary'den dışlı)."
+    codemap: {}
+
+  gumushane:
+    name: Gümüşhane
+    host: cbs.gumushaneozelidare.gov.tr
+    adaptor: /arcgis
+    join: spatial
+    status: token_gated
+    note: "KOYDES token-gated (499). 2026-11-19: klasör listesi sunucu-içi portal hatası veriyor (OISERVER:7443); KOYDES/KOYDESFACCESS yine 499, KOYDESTEMATIK \"not started\", TUCBS servisi yok."
+    codemap: {}
+
+  # --- 2026-11-19 taraması: ArcGIS dışı / giriş gerektiren sistemler (REST yok) ---
+  # elazig   : koydes.elazigozelidaresi.gov.tr, kentrehberi.elazigozelidaresi.gov.tr (212.156.88.154, yalnız http) -> IIS, ArcGIS adaptörü yok
+  # canakkale: canakkalecbs.gov.tr (212.156.54.118) -> KOYDES uygulaması giriş istiyor (LoginFW)
+  # mus, kirikkale, ardahan, bayburt, adiyaman: cbs.* adı genel DNS'te var, 80/443 yanıtsız
+  # bingol, kutahya, edirne: cbs.* adı yok
+  # Bu iller için köy düzeyi tek kaynak: YerelNET beyanı (52/53; ~2000'lerin sonu, asfalt/stabilize/toprak) -> cikti/tam/koy_yerelnet_altyapi.csv

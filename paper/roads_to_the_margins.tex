@@ -1,0 +1,540 @@
+\documentclass[12pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{array}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[authoryear,round]{natbib}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\usepackage{placeins}
+
+\doublespacing
+\setlength{\parskip}{3pt}
+\setlist{itemsep=2pt,topsep=3pt}
+\newcommand{\tnote}[1]{\par\smallskip\begin{minipage}{\linewidth}\footnotesize\setstretch{1.0}#1\end{minipage}}
+
+\title{\textbf{Roads to the Margins:}\\ Alevi Villages and Rural Road Quality in Turkey}
+\author{Gökberk İba\\[2pt] {\normalsize Boğaziçi University}}
+\date{\normalsize December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent A common saying in Turkey links the end of the asphalt to Alevi villages. I test it with two measures of rural road quality. The road records of four provincial administrations show that the route from an Alevi village to its district centre crosses 2.1~km of unpaved village road, against 0.9~km for other villages. Within districts, the paved share over the five kilometres nearest the village is 12 percentage points lower. Google's estimated speeds are 11 percent lower on stretches of road these records mark as unpaved, and the driving times Google estimates for 7,479 villages in 34 provinces show that, at the same route length, geometry and terrain, the trip from an Alevi village takes 2 percent longer. Village size and the number of people a road serves explain relatively little of either gap, and both gaps remain among villages in the same 10~km grid cell. Non-Alevi villages that vote for the CHP, the party most Alevi villages support, show no travel-time gap, and among Alevi villages the gap does not grow with the CHP vote. The gap follows Alevi affiliation rather than the measured terrain or the CHP vote; it may reflect lower priority for Alevi villages or their weaker access to the administrations that built these roads. The paper adds village-level evidence on a religious minority's disadvantage in local public goods, and shows that routing-service travel times can track rural road quality where surface records are scarce.
+\end{abstract}
+
+\noindent{\small\textbf{Keywords:} Alevis; rural roads; road quality; group-based disparities; local public goods; Turkey\\
+\textbf{JEL codes:} D72; H41; H54; O18; R42; Z12\par}
+
+\section{Introduction}
+
+A saying in Turkey holds that when the asphalt runs out, you have reached an Alevi village. In November 2019 a deputy told parliament a version of it, which he called well known: a journalist in Sivas asks the way to an Alevi village and is told to follow the asphalt and turn off it, because the dirt roads that begin where the asphalt ends lead only to Alevi villages \citep{tbmm2019}. Complaints of this kind recur in parliament and in the press \citep{temel2022}. To my knowledge, the claim has never been measured.
+
+I use two sources. Four provincial administrations (Tokat, Sivas, Erzincan and Amasya) publish inventories of their village roads that record the surface of every road. According to these inventories, the route from an Alevi village to its district centre passes over 2.1~km of unpaved village road; for other villages it is 0.9~km. Compared with villages of the same district on similar terrain, the paved share is 12 percentage points lower over the five kilometres nearest the village, and the gap narrows with distance from the village. The deficit is largest on road segments that only Alevi villages use. Google's driving times cover far more ground. I have Google's free-flow driving time, which assumes no traffic, to the district centre for all 7,479 villages in 34 provinces, and in the four provinces where the two sources overlap, Google's estimates track the recorded surface. Once route length, geometry and terrain are accounted for, driving times from Alevi villages are 2.0 percent longer than those from other villages of the same district.
+
+Terrain, village size and voting explain little of the gap. Unmeasured terrain would have to matter as much as all the route geometry I control for just to halve the travel-time gap, and a comparison confined to villages that share a 10~km grid cell still shows both gaps. Alevi villages are smaller and their roads serve fewer people, but population and road use explain roughly one sixth of the gap in travel time and one eighth of the gap in paved share. A penalty on CHP voting would also fall on CHP-voting villages that are not Alevi, but trips from those villages are no slower, and among Alevi villages the gap does not grow with the CHP vote. What remains is tied to Alevi affiliation, and the data do not distinguish between two explanations for it. The administrations responsible for village roads may have given Alevi villages lower priority, or their residents may have been less able to press claims on them.
+
+\subsection{Group disadvantage and public goods}\label{sec:lit1}
+
+Much of the literature on ethnic favouritism identifies it from changes in who holds power. \citet{burgess2015} show that Kenyan districts receive more road spending and more paved roads when the president shares their ethnicity. Individuals across sub-Saharan Africa have better education and health outcomes when the leader shares their ethnicity \citep{franck2012}, and regions have more economic activity while the leader comes from them \citep{hodler2014}. These designs compare the same district, group or region under different leaders, so a gap that does not change with the leader is absorbed by their fixed effects. Political turnover offers little such variation for Alevis, a religious minority whose legal recognition has been contested for decades (Section~\ref{sec:alevi}). Since 1965, when a central agency took charge of village roads, the centre-left parties most Alevis have supported have never won a parliamentary majority and have held office only in coalitions or short-lived minority cabinets. The closest evidence on a persistent group disadvantage is \citet{banerjee2007}, who find that Indian constituencies with large Muslim populations remained relatively disadvantaged in public services between 1971 and 1991, even as provision converged more broadly. At the level of the constituency, however, the disadvantage of a group cannot be separated from that of the places where it lives.
+
+Evidence at the village level is mostly descriptive. Census tabulations prepared for the Sachar Committee show that Indian villages with large Muslim populations were less often served by a pucca approach road or a bus stop, and small villages with many Muslims less often had a school \citep[ch.~7]{goi2006}. Muslim neighbourhoods of Indian cities also have fewer public facilities than other neighbourhoods of the same city \citep{asher2026}. \citet{aklin2021} find that villages in Uttar Pradesh inhabited only by Dalits were 20 percentage points less likely than villages without Dalit residents to be included in a rural electrification programme. Work on distributive politics in Turkey has followed party and region, in studies of public investment across provinces \citep{luca2015}, cash transfers \citep{aytac2014} and public housing \citep{marschall2016}; sect, which divides Turkish party choice \citep{carkoglu2005}, has not been examined at the village level.
+
+A good built for a village serves everyone who lives there, which means it can favour a group only where the group lives apart. Malawian members of parliament provide more boreholes where ethnic groups are segregated, and direct them to their co-ethnics \citep{ejdemyr2018}. Favouritism in Africa takes the form of public goods that benefit all residents where the government's co-ethnics are the local majority \citep{beiser2021}.\footnote{Accounts in which ethnic diversity lowers public-goods provision \citep{alesina1999} concern differences between jurisdictions, which the district fixed effects absorb.} Because Alevis and Sunnis mostly live in separate villages (Section~\ref{sec:alevi}), some road segments serve only Alevi villages, and that is where the surface gap is widest (Section~\ref{sec:surface}).
+
+\subsection{Measuring road quality}\label{sec:lit2}
+
+Nearly every village in Turkey has a road. Measuring whether a village has a road would show almost no variation, so I measure the quality of the road instead. Studies of favouritism mostly measure spending or whether a good is provided at all \citep{burgess2015,banerjee2007}, and \citet{kramon2013} show that the choice of outcome can change who appears to benefit. Among the few that measure road quality, \citet{perra2026} finds that Ethiopian areas where the local majority shares the ruling elite's ethnicity receive more road investment and have better road surfaces.
+
+Only four provincial administrations in Turkey make road-surface records publicly available, but Google estimates travel time for every village, and travel time depends on road quality. \citet{jedwab2022} likewise convert the surface classes of historical road maps into speeds, and \citet{akbar2023} use the travel times of an online mapping service to measure speed and congestion in Indian cities. In the four inventory provinces the relation between surface and speed can be checked against the records: Google's speeds are 11 percent lower where the inventories record unpaved road. Google's travel times therefore allow the comparison to be extended to the 30 provinces of the sample without surface records. Travel time also depends on route geometry, which the specification holds fixed, and on road class, which I examine in Section~\ref{sec:time}.
+
+Today's village roads are the stock left by roughly sixty years of construction, paving and upgrading by different agencies. Roads tend to stay where they were built while their surfaces change \citep{jedwab2022}, and earlier investments shape where later ones go \citep{huillery2009}. \citet{archibong2018} finds that ethnic gaps in federally administered services in Nigeria have outlasted those in locally administered services, which narrowed; Turkish village roads have been built by central agencies or under appointed officials throughout (Section~\ref{sec:builders}). Since the inventories do not record when a road was built or paved, a comparison of today's roads cannot date the gap or attribute it to any one administration.
+
+\section{Setting and data}
+
+\subsection{Why Alevi villages}\label{sec:alevi}
+
+Religious identity and settlement largely coincide in rural Turkey. Alevi and Sunni villages are usually separate settlements, which is why lists of Alevi villages can be compiled. Unlike a highway, a village road therefore serves settlements whose religious affiliation is known.
+
+Alevis are a religious community with roots in the Kızılbaş communities of the Ottoman--Safavid conflict, although the category of ``Alevi'' in its present form emerged in the twentieth century \citep{karakaya2020,dressler2013}. Alevis include Turkish-, Kurmanji- and Zazaki-speaking communities \citep{vanbruinessen1996,sirin2013}, so I classify villages by Alevi affiliation rather than by language or ethnicity. Turkey's censuses do not record sect; surveys put the share identifying as Alevi at 4--6 percent and a broader measure of Alevi background at 11 percent, and the Alevi applicants in a case before the European Court of Human Rights put it at 15--25 percent (\citealp{konda2006,carkoglu2007}; \textit{İzzettin Doğan}, 2016, \S36).
+
+The legal status of Alevism and cemevis remains disputed. State religious services are provided by the Directorate of Religious Affairs, but cemevis have not been granted the legal status of places of worship (\textit{İzzettin Doğan}, 2016, \S\S26, 38). Since 2022 a directorate for Alevi-Bektashi culture and cemevis has existed within the Ministry of Culture and Tourism (Presidential Decree No.~112), so the state recognises cemevis through a cultural institution rather than as places of worship. The European Court of Human Rights has found violations over compulsory religious education, the electricity bills of cemevis and the non-recognition of the Alevi faith (\textit{Mansur Yalçın}, 2014; \textit{Cumhuriyetçi Eğitim ve Kültür Merkezi Vakfı}, 2014; \textit{İzzettin Doğan}, 2016). These disputes are rooted in the state--religion settlement of the early Republic \citep{lord2018}. Party choice has long followed the Alevi--Sunni divide \citep{carkoglu2005}, and Alevis developed close ties with the left in the 1960s and 1970s \citep{ertan2019}. In the 2011 general election the CHP received an average of 79 percent of the vote in Alevi villages and 10 percent in comparison villages (Table~\ref{tab:groups}).
+
+\subsection{Who built the roads}\label{sec:builders}
+
+Village roads lie outside the state and provincial network managed by the General Directorate of Highways (Law No.~3202, Article~2). From 1965 to 1984 they were built and maintained by the General Directorate of Road, Water and Electricity Services (YSE), and from 1984 to 2005 by the General Directorate of Rural Services, formed by merging YSE with two other agencies (Law No.~3202). Both were central government agencies. In 2005 responsibility passed to the provincial special administrations, headed by appointed governors (Law No.~5286). Since 2005 the KÖYDES programme has provided central funding for village roads through district village service unions chaired by district governors (Law No.~5355, Article~18), and its rules for 2018 give priority to roads that carry more traffic and serve larger populations \citep{ypk2018}. Elected provincial councils and village headmen take part in some of these decisions. Throughout the period, however, village roads were built by central agencies or by administrations in which appointed officials held substantial authority.
+
+In the metropolitan provinces, Law No.~6360 made villages neighbourhoods of the metropolitan municipality after the 2014 local elections and abolished the provincial special administrations there. Since both the unit and the institution responsible for it changed, I report these provinces separately (Section~\ref{sec:time}).
+
+\subsection{Villages, routes and road inventories}
+
+\textbf{Alevi villages.} I use two lists compiled by different methods: an inventory of 4,487 villages that Ali Kenanoğlu compiled by comparing earlier published and unpublished lists and released as a draft in 2019 \citep{kenanoglu2019}, and the Alevi tags in Sevan Nişanyan's \textit{Index Anatolicus}, which rest on historical toponymy \citep{nisanyan}. A village is Alevi if both sources mark it (1,804 villages), a comparison village if neither does (5,675), and excluded if only one does.
+
+The compiler of the first list is the deputy whose speech opens this paper. If his list favoured villages with poor roads, the estimates would be inflated, and intersecting it with a second list would not undo that. The list can be checked against the villages it omits. Nişanyan's data mark 255 villages absent from it as possibly Alevi. In 2011 the CHP took an average of 39 percent of the vote in these villages, between the 79 percent in Alevi and the 10 percent in comparison villages, and they show a similar travel-time gap (1.7 percent, SE 0.70; Table~\ref{tab:variants}).
+
+\textbf{Road surface.} The provincial administrations of Tokat, Sivas, Erzincan and Amasya publish inventories of village roads as segments with a surface code \citep{inventories}. I overlay each village's route to its district centre on the inventory and take the paved share of the inventoried village road the route uses, leaving out streets inside villages where the inventory distinguishes them. The measure covers 2,308 of the 2,345 sample villages in these provinces.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/fig1_district_map.pdf}
+\caption{Alevi villages in the main sample, by district}
+\label{fig:map}
+\tnote{Circles sit at district centres and are sized by the number of Alevi villages in the district; lines are province boundaries, and thick outlines mark the four provinces with road inventories (Tokat, Sivas, Erzincan and Amasya). No village locations are shown. Metropolitan provinces are outside the main sample (Table~\ref{tab:metro}).}
+\end{figure}
+
+\textbf{Road users.} To measure demand I overlay the routes of all villages on one another. A village uses a stretch of road if its route passes along it. For each village I count the villages that use the five kilometres nearest it and add up their population, assigning the province's median to villages without a population record. This measures the population a road serves on the way to the district centre, not the traffic it carries.
+
+\textbf{Travel time.} For every village I obtain the free-flow driving time and route to its district centre from the Google Routes API \citep{google2026}, with elevation sampled along the route. In the four inventory provinces I also obtain the time the API assigns to each step of the route, which lets me compare its estimated speeds with the recorded surface. The mean trip is 27~km and takes 31 minutes.
+
+\textbf{Sample.} I located 3,057 of the listed villages at the settlement level, 2,096 of them in non-metropolitan provinces. Every non-metropolitan district with at least one located Alevi village enters the sample, and every other village of those districts on the 2024 population register is a comparison village. A non-metropolitan province is absent when none of its listed villages could be located (Appendix~\ref{app:measurement}). After the classification rule and the data requirements, the sample has 7,479 villages in 159 districts of 34 provinces, and 128 districts contain both groups (Figure~\ref{fig:map}). Population comes from the 2024 register \citep{adnks}, hamlets from the national address registry \citep{nvi}, site terrain from SRTM elevation data \citep{srtm}, and votes from ballot-box results of the 2011 and 2023 general elections \citep{ysk2011,ysk2023}. Table~\ref{tab:groups} compares the two groups.
+
+
+\section{Empirical strategy}\label{sec:strategy}
+
+Every comparison is between villages of the same district. For village $v$ in district $d$,
+\begin{equation}
+y_v = \beta\,\text{Alevi}_v + f(\text{route}_v) + g(\text{site}_v) + \delta_d + \varepsilon_v ,
+\end{equation}
+where $y$ is a surface measure or log travel time and $\delta_d$ a district fixed effect. The route controls are log route length and its square, log circuity, elevation gain per kilometre, the steepest grade, turning degrees per kilometre and sharp turns per kilometre. The site controls are relief above and below the village, slope and ruggedness. Standard errors are clustered by district.
+
+Villages within the same district share the provincial administration of every period and, since 2005, the district officials who rank village roads (Section~\ref{sec:builders}); the district effect also absorbs any difference between districts in diversity, partisanship or wealth.
+
+Route length and geometry could themselves respond to road provision, in which case controlling for them would hide part of the gap. I find no detectable difference. Conditional on straight-line distance and site terrain, the route to an Alevi village is no longer ($-0.1$ percent; 95\% interval $-3.0$ to 2.8) and its curvature and steepest grade are the same, while each kilometre of it takes 2.4 percent longer (SE 0.92). With these controls alone the travel-time gap is 2.3 percent (SE 1.9). Adding the route controls barely moves it, to 2.0 percent, but cuts its standard error to 0.49.
+
+Travel time grows with route length. I therefore compare villages in proportions rather than seconds and regress log travel time on log route length. Because Alevi is an indicator, its coefficient times 100 is approximately a percentage gap. I chose this log-log form by out-of-sample prediction error on comparison villages only: it predicts held-out comparison villages better than a specification in seconds, whose errors drift with distance (Appendix~\ref{app:design}).
+
+\section{Results}
+
+\subsection{Road surface}\label{sec:surface}
+
+Village roads make up 38 percent of the average route in both groups. On routes from Alevi villages 81 percent of that length is paved and on others 91 percent, and the route from an Alevi village crosses 2.1~km of unpaved village road, compared with 0.9~km for other villages. Within districts and with the controls above, the paved share is 6.6 percentage points lower (SE 1.5).
+
+\begin{table}[H]\setstretch{1.0}
+\centering
+\caption{Surface of village roads: Alevi difference in percentage points}
+\label{tab:surface}
+\begin{tabular}{lcc}
+\toprule
+ & Difference & Units \\
+\midrule
+Whole route & $-6.6$ (1.5) & 2,308 villages \\
+Five km nearest the village & $-12.0$ (2.3) & 2,197 villages \\
+Five km nearest the village, road users held fixed & $-10.5$ (2.2) & 2,197 villages \\
+Five km nearest, same 10~km grid cell & $-7.3$ (1.7) & 906 villages \\
+Alevi-only segments, users and terrain held fixed & $-15.9$ (3.4) & 4,493 segments \\
+Five km nearest, hot-mix asphalt or concrete & $-7.4$ (2.4) & 2,197 villages \\
+\bottomrule
+\end{tabular}
+\tnote{43 districts in four provinces; standard errors clustered by district. Village rows include district fixed effects and the controls of Section~\ref{sec:strategy}; the fourth row uses district-by-cell fixed effects instead. The first five rows are the paved share, the last the share in hot-mix asphalt or concrete. The segment row is described in Section~\ref{sec:surface}. Wild cluster bootstrap $p\le.002$ in every row.}
+\end{table}
+
+Over the five kilometres of route nearest the village, the paved share is 12.0 points lower (SE 2.3). Figure~\ref{fig:profile} traces the deficit along the route. It is about 13 points over the first three kilometres and 7 between five and ten, and small beyond that. Part of that narrowing is mechanical, because the far stretches are roads both groups use. The deficit near the village appears in three of the four provinces, and with any one province excluded it stays between 9.8 and 13.1 points (Appendix~\ref{app:measurement}).
+
+\begin{figure}[H]\setstretch{1.0}
+\centering
+\includegraphics[width=\linewidth]{figs/fig2_asphalt_profile.pdf}
+\caption{Paved share of village road on the route, by distance from the village}
+\label{fig:profile}
+\tnote{Four inventory provinces. Panel (a): raw shares, weighted by length. Panel (b): Alevi difference from village-level regressions with district fixed effects and the controls of Section~\ref{sec:strategy}; bars are 95\% confidence intervals, standard errors clustered by district.}
+\end{figure}
+
+At the segment level, where each part of the network counts once, the gap is larger. Of the road length used only by Alevi villages, 59 percent is paved; of the length used only by other villages, 82 percent. Segments used only by Alevi villages also climb more. Conditional on district, the number and population of users, distance from the villages, segment length and the segment's own terrain (mean elevation, climb per kilometre and steepest grade, from SRTM elevation data), the difference is $-15.9$ percentage points (SE 3.4); without the terrain controls it is $-17.8$ (Appendix~\ref{app:measurement} also reports segments used by both groups).
+
+Hot-mix asphalt and concrete, the higher grades of pavement, are less common on Alevi villages' roads. Over the five kilometres nearest the village, 6.7 percent of the village road on Alevi villages' routes has such a surface, compared with 12.6 percent on other villages' routes. Within districts the difference is 7.4 points (SE 2.4), and 6.9 points (SE 2.3) among paved sections alone. Sivas's inventory records almost no such surface, so the difference comes mainly from the other three provinces. In Amasya, where about 90 percent of the length of these roads is paved in both groups and the paved share differs little, 9 percent of the road near Alevi villages has these surfaces, while 24 percent of the road near other villages does.
+
+\subsection{Travel time}\label{sec:time}
+
+In the four inventory provinces I first compare Google's estimates with the recorded surface. On route steps that lie at least 80 percent on inventoried village roads, the estimated speed is 11 percent lower where the road is unpaved (SE 2.3), controlling for the length and curvature of the step and its distance from the village. Within the same route, the difference is 12 percent (SE 4.7).
+
+\begin{table}[H]\setstretch{1.0}
+\centering
+\caption{The travel-time gap}
+\label{tab:time}
+\begin{tabular}{lccccc}
+\toprule
+ & (1) & (2) & (3) & (4) & (5) \\
+\midrule
+Alevi village & 10.78 & 3.50 & 2.03 & 1.71 & 1.36 \\
+ & (3.61) & (1.09) & (0.49) & (0.48) & (0.44) \\[3pt]
+District fixed effects & yes & yes & yes & yes & yes \\
+Route length & & yes & yes & yes & yes \\
+Route geometry and site terrain & & & yes & yes & yes \\
+Road users & & & & yes & yes \\
+Road-class mix & & & & & yes \\[3pt]
+Within-district $R^2$ & .006 & .889 & .962 & .965 & .970 \\
+Villages & 7,479 & 7,479 & 7,479 & 7,479 & 7,478 \\
+\bottomrule
+\end{tabular}
+\tnote{Dependent variable: log travel time $\times$ 100. Standard errors clustered by district. Road-class mix is the share of route length in each speed class that OSRM, an open-source router \citep{osrm}, assigns from OpenStreetMap road attributes \citep{osm}. Road users are the number of villages, and their population, that use the five kilometres nearest the village; villages without a population record are assigned their province's median. Column~5 omits one village that has no OSRM route.}
+\end{table}
+
+In the full sample of 34 provinces, trips from Alevi villages take about 11 percent longer than trips from other villages of the same district, roughly three minutes (Table~\ref{tab:time}, column~1). Most of this is distance. At the same route length the gap is 3.5 percent (column~2), and with route geometry and site terrain added it is 2.0 percent (SE 0.49, column~3), a little over half a minute on a 31-minute trip. Column~4 adds the road-user controls discussed in Section~\ref{sec:rivals}. The estimate remains significant under wild cluster bootstrap inference at the district and the province level ($p<.001$ and $p=.008$), and in leave-one-province-out estimates it ranges from 1.5 to 2.3 (Appendix~\ref{app:design}).
+
+In the four inventory provinces the gap is 2.8 percent. Controlling for the shares of the route on unpaved road, surface dressing, hot-mix asphalt or concrete, and other paved surfaces lowers it to 1.6 (SE 0.57), so about two fifths of the gap is associated with the surface of the village roads that the inventories record. On route steps that lie off the inventoried village roads, Google's speeds show no detectable difference between the groups ($-0.5$ percent, SE 1.4; 95\% interval $-3.2$ to 2.2). Across the 34 provinces the gap is larger where the village's connecting road makes up more of the trip, although this pattern depends on how secondary roads are classified (Figure~\ref{fig:connector}). The rest of the gap may reflect what the surface codes do not record, such as the width or maintenance of the village roads, or differences elsewhere on the route that the step-level estimate is too imprecise to detect.
+
+Roads that OpenStreetMap classes as trunk roads make up a smaller share of routes from Alevi villages: 3.7 percentage points less (SE 1.6). With the road-user controls and the mix of road classes both held fixed, the gap is 1.4 percent (SE 0.44; column~5). The class of a road is itself partly an allocation decision, so this control may absorb part of the gap.
+
+\textbf{Metropolitan provinces.} For these provinces I take as villages the settlements on the 2012 village register, before they became neighbourhoods, and apply the same classification rule and specification. The trip from an Alevi village takes 2.1 percent longer (SE 0.77), close to the 2.0 in the main sample (Table~\ref{tab:metro}).
+
+\begin{table}[H]\setstretch{1.0}
+\centering
+\caption{Non-metropolitan and metropolitan provinces}
+\label{tab:metro}
+\begin{tabular}{lcc}
+\toprule
+ & Main sample & Metropolitan provinces \\
+\midrule
+Alevi village & 2.03 (0.49) & 2.11 (0.77) \\
+Villages (Alevi) & 7,479 (1,804) & 6,430 (591) \\
+Districts (with both groups) & 159 (128) & 155 (117) \\
+Provinces & 34 & 21 \\
+\bottomrule
+\end{tabular}
+\tnote{Dependent variable: log travel time $\times$ 100. Controls of Table~\ref{tab:time}, column~3; district fixed effects; standard errors clustered by district. In metropolitan provinces villages are those on the 2012 village register. The 21 provinces are the metropolitan provinces with at least one located Alevi village except Hatay, Adana and Mersin, where most Alevis are Arab Alevis, a distinct tradition.}
+\end{table}
+
+\subsection{Rival explanations}\label{sec:rivals}
+
+\textbf{Terrain.} If Alevi villages lie in more difficult terrain than the controls capture, a neutral administration would produce the same pattern. Among villages of the same district that lie in the same 10~km grid cell, the travel-time gap is 1.5 percent (SE 0.42; Table~\ref{tab:variants}) and the paved share near the village is 7.3 points lower (SE 1.7; Table~\ref{tab:surface}). Only cells that contain both groups enter these estimates. In these villages, a comparison within the cell gives a travel-time gap about a third smaller than a comparison across the district, and almost the same surface gap (7.6 points across the district). A confounder as strongly related to Alevi status and to travel time as all route-geometry controls combined would only halve the travel-time estimate (Appendix~\ref{app:design}).
+
+\textbf{Size and demand.} Alevi villages are smaller and more dispersed: the median Alevi village has 68 residents and the median comparison village 142, and 32 percent of Alevi villages have a registered hamlet against 17 percent of others. Their roads also serve fewer people. A rule that favours busier roads (Section~\ref{sec:builders}) would then give them poorer roads. With the number and population of the villages that use the road held fixed, the travel-time gap falls to 1.7 percent (SE 0.48; Table~\ref{tab:time}, column~4) and the surface gap from 12.0 to 10.5 points (Table~\ref{tab:surface}). Road use thus accounts for about a sixth of the travel-time gap and an eighth of the surface gap. Population in 2024 is partly an outcome of road quality, since poor roads may speed out-migration. Holding it fixed may understate the gap.\footnote{Controlling for village population in several forms, including an indicator for falling below 100 residents and population in 2008, or for a registered hamlet, changes the estimates little.}
+
+\textbf{Votes.} Because Alevi villages vote overwhelmingly for the CHP, the gap could be a penalty on voting. If it were, non-Alevi villages that vote the same way would show a similar gap. In 2011 the CHP took at least 30 percent of the vote in 563 non-Alevi villages. These villages have no gap ($-0.33$ percent, SE 0.47), and the difference from Alevi villages is 2.34 percent (SE 0.63). The same holds in the 61 districts that contain both kinds of village (0.06 percent, SE 0.61) and for the 200 non-Alevi villages where the CHP took at least half the vote ($-1.0$, SE 0.91; Table~\ref{tab:variants}).\footnote{The comparison can also be run in reverse, among Alevi villages that vote for the AKP, though there are few of them. In 2011 the AKP took at least 30 percent in 146 of the 1,621 Alevi villages with a vote record. These villages have no gap ($-0.1$ percent, SE 1.1), while the other Alevi villages have a gap of 2.3 percent (SE 0.52); the difference is 2.4 (SE 1.2). Many of the 146 appear to be mixed settlements: \textit{Index Anatolicus} lists a non-Alevi group alongside the Alevi one in 37 of them, compared with 26 of the other 1,475. Once villages with such a label are left out, the estimate for the remaining 109 is 1.2 percent (SE 0.99), too imprecise to tell apart from zero or from the gap in the other Alevi villages. The 2011 vote came after much of the road stock was built, so it may itself reflect the roads a village already had.}
+
+\begin{figure}[H]\setstretch{1.0}
+\centering
+\includegraphics[width=0.8\linewidth]{figs/fig_chp_groups.pdf}
+\caption{Travel-time gap by CHP vote share in Alevi and non-Alevi villages}
+\label{fig:chp}
+\tnote{Coefficients from a single regression of log travel time $\times$ 100 on indicators for bands of the 2011 CHP vote share, separately for Alevi and non-Alevi villages, with district fixed effects and the controls of Table~\ref{tab:time}, column~3. The reference group (open circle) is the 3,694 non-Alevi villages where the CHP took less than 10 percent. Points sit at the mean vote share of each band; bars are 95\% confidence intervals, with standard errors clustered by district; numbers are the villages in each band. The sample is the 6,965 villages with a 2011 vote record.}
+\end{figure}
+
+Figure~\ref{fig:chp} compares the two groups across levels of CHP support. Non-Alevi villages show no gap at any level of CHP support up to 70 percent. Between 50 and 70 percent, where both groups are well represented, Alevi villages have a gap and non-Alevi villages none; the difference is 3.75 percent (SE 1.22). Among Alevi villages the gap does not grow with the CHP vote. The comparison has limits. Only 33 non-Alevi villages lie above 70 percent, so a penalty confined to the most heavily CHP-voting villages could not be told apart from one on Alevi villages. Compared directly with CHP-voting non-Alevi villages of the same 61 districts, Alevi villages differ by 0.70 percent (SE 0.84), a comparison that gives little weight to the districts with many Alevi villages, where the gap is largest.\footnote{In the 50--70 band, Alevi villages have a gap of 2.03 percent (SE 0.78) and non-Alevi villages $-1.72$ (SE 0.92), but only eight districts contain both groups, so each is measured against the low-CHP villages of its own district. On that basis, in the 61 districts that contain both kinds of village, the gap for Alevi villages exceeds that for CHP-voting non-Alevi villages by 1.87 percent (SE 0.79). Among Alevi villages the gap is the same above 90 percent as between 50 and 70 (difference 0.05, SE 0.93); among the 191 where the CHP took less than half the vote the estimates are smaller and imprecise, and some of these villages are mixed settlements. Non-Alevi villages above 70 percent give 0.93 (SE 1.62). The direct comparison keeps only the villages of these 61 districts where the CHP took at least 30 percent (541 Alevi and 343 non-Alevi villages) and takes the coefficients on the controls from the full sample. Weighting districts by their number of Alevi villages instead gives 2.76 (bootstrap SE 1.37).}
+
+Travel time is the only outcome that allows this comparison: the four inventory provinces have just 12 non-Alevi villages above the 30 percent threshold, too few for a test on surface (their paved share near the village is 17.3 points lower, SE 9.1). The test is aimed at a penalty imposed on villages for how they vote, whoever lives in them, and does not address politics that works through group membership itself; votes cast in 2011 also cannot test for penalties imposed when much of the road stock was built.\footnote{Excluding the five sample provinces that Decree No.~285 of 1987 placed in or attached to the state-of-emergency region (Adıyaman, Bingöl, Elazığ, Muş and Tunceli) leaves the Alevi gap at 2.11 percent (SE 0.49; Table~\ref{tab:variants}). Non-Alevi villages where independent candidates backed by the pro-Kurdish BDP took at least 30 percent in 2011 do show a gap (2.8 percent, SE 0.57; 159 villages), also outside those provinces (2.6, SE 0.82; 77 villages). That vote largely follows ethnicity, so this test cannot separate an ethnic penalty from a partisan one, and I leave it to future work.}
+
+
+\section{Conclusion}
+
+In the four provinces with road inventories, the route to an Alevi village is less often paved, especially near the village and on roads that only Alevi villages use. Across 34 provinces, trips from Alevi villages take longer than trips of similar length, geometry and terrain from other villages, and where the inventories record the surface, part of that difference is associated with the recorded surface of the village roads on the route. The difference on any one trip is small, though free-flow estimates miss mud and winter closures, which affect unpaved roads most, and may therefore understate it; so may Google's speeds, which differ by only 11 percent between paved and unpaved stretches. Road quality matters beyond the trip itself: in rural Indonesia it affects employment in and income from non-farm enterprises \citep{gibson2010}, and across 24 African countries paved roads reduce deprivation in basic needs \citep{djemai2024}.
+
+Neither gap disappears when population and road use are held fixed or when villages are compared with their neighbours in the same grid cell. The travel-time gap is absent among other villages that vote for the CHP, and among Alevi villages it does not grow with the CHP vote. Neither the measured terrain nor the CHP vote accounts for the disadvantage, which follows Alevi affiliation. The explanations that remain both involve group membership. The officials who ranked village roads may have placed those of Alevi villages lower, because of who lives in them or because an administration that takes the group's opposition to be permanent has little to gain there, while a CHP-voting Sunni village remains winnable. Central agencies built these roads and, since 2005, their funding has passed through unions chaired by appointed district governors (Section~\ref{sec:builders}), and where central institutions provide local public goods, the villages of politically weaker groups tend to receive less \citep{lee2018}. Such a ranking would follow group membership whatever a village's vote, which the vote test does not address (Section~\ref{sec:rivals}). Alevi villages may also have pressed their claims less effectively. Where officials act on requests, villages that make fewer of them, or have no broker tied to the governing party, fall behind \citep{kruks2018,stokes2013}. Whether officials ranked Alevi villages lower, deliberately or otherwise, or Alevi villages had less effective access to officials, the data cannot say.
+
+The road stock reflects six decades of provision under several agencies, and the data cannot establish under which of them the gap emerged. The surface records cover four provinces, and the travel times are Google's estimates, though they track the recorded surface. If the village inventory surveys of the 1960s record road surface, they could show whether the gap predates the current institutions.
+
+\section*{Ethics}
+
+Village-level classification by sect is sensitive in Turkey. The paper reports no village-level identities; maps and tables are aggregated to districts. The replication package will provide anonymised identifiers, and the link between villages, coordinates and Alevi status will be available under restricted access only.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\small\raggedright
+
+\bibitem[{Akbar et~al.(2023)Akbar, Couture, Duranton, and Storeygard}]{akbar2023}
+Akbar, P., Couture, V., Duranton, G., and Storeygard, A. (2023). Mobility and congestion in urban India. \textit{American Economic Review}, 113(4):1083--1111.
+
+\bibitem[{Aklin et~al.(2021)Aklin, Cheng, and Urpelainen}]{aklin2021}
+Aklin, M., Cheng, C.-Y., and Urpelainen, J. (2021). Inequality in policy implementation: Caste and electrification in rural India. \textit{Journal of Public Policy}, 41(2):331--359.
+
+\bibitem[{Alesina et~al.(1999)Alesina, Baqir, and Easterly}]{alesina1999}
+Alesina, A., Baqir, R., and Easterly, W. (1999). Public goods and ethnic divisions. \textit{Quarterly Journal of Economics}, 114(4):1243--1284.
+
+\bibitem[{Archibong(2018)}]{archibong2018}
+Archibong, B. (2018). Historical origins of persistent inequality in Nigeria. \textit{Oxford Development Studies}, 46(3):325--347.
+
+\bibitem[{Asher et~al.(2026)Asher, Jha, Novosad, Adukia, and Tan}]{asher2026}
+Asher, S., Jha, K., Novosad, P., Adukia, A., and Tan, B. (2026). Residential segregation and unequal access to local public services in India: Evidence from 1.5m neighborhoods. NBER Working Paper 34818. Author order randomized.
+
+\bibitem[{Aytaç(2014)}]{aytac2014}
+Aytaç, S.~E. (2014). Distributive politics in a multiparty system: The conditional cash transfer program in Turkey. \textit{Comparative Political Studies}, 47(9):1211--1237.
+
+\bibitem[{Banerjee and Somanathan(2007)}]{banerjee2007}
+Banerjee, A. and Somanathan, R. (2007). The political economy of public goods: Some evidence from India. \textit{Journal of Development Economics}, 82(2):287--314.
+
+\bibitem[{Beiser-McGrath et~al.(2021)Beiser-McGrath, Müller-Crepon, and Pengl}]{beiser2021}
+Beiser-McGrath, J., Müller-Crepon, C., and Pengl, Y.~I. (2021). Who benefits? How local ethnic demography shapes political favoritism in Africa. \textit{British Journal of Political Science}, 51(4):1582--1600.
+
+\bibitem[{Burgess et~al.(2015)Burgess, Jedwab, Miguel, Morjaria, and Padró~i Miquel}]{burgess2015}
+Burgess, R., Jedwab, R., Miguel, E., Morjaria, A., and Padró i Miquel, G. (2015). The value of democracy: Evidence from road building in Kenya. \textit{American Economic Review}, 105(6):1817--1851.
+
+\bibitem[{Çarkoğlu(2005)}]{carkoglu2005}
+Çarkoğlu, A. (2005). Political preferences of the Turkish electorate: Reflections of an Alevi--Sunni cleavage. \textit{Turkish Studies}, 6(2):273--292.
+
+\bibitem[{Çarkoğlu and Toprak(2007)}]{carkoglu2007}
+Çarkoğlu, A. and Toprak, B. (2007). \textit{Religion, Society and Politics in a Changing Turkey}. Istanbul: TESEV Publications.
+
+\bibitem[{Cinelli and Hazlett(2020)}]{cinelli2020}
+Cinelli, C. and Hazlett, C. (2020). Making sense of sensitivity: Extending omitted variable bias. \textit{Journal of the Royal Statistical Society: Series B}, 82(1):39--67.
+
+\bibitem[{Cumhuriyetçi Eğitim ve Kültür Merkezi Vakfı v. Turkey(2014)}]{echr2014}
+\textit{Cumhuriyetçi Eğitim ve Kültür Merkezi Vakfı v. Turkey} (2014). European Court of Human Rights, no.~32093/10, 2 December 2014.
+
+\bibitem[{Djemaï et~al.(2024)Djemaï, Clark, and D'Ambrosio}]{djemai2024}
+Djemaï, E., Clark, A.~E., and D'Ambrosio, C. (2024). Take the highway? Paved roads and well-being in Africa. \textit{World Development}, 183:106691.
+
+\bibitem[{Dressler(2013)}]{dressler2013}
+Dressler, M. (2013). \textit{Writing Religion: The Making of Turkish Alevi Islam}. Oxford: Oxford University Press.
+
+\bibitem[{Ejdemyr et~al.(2018)Ejdemyr, Kramon, and Robinson}]{ejdemyr2018}
+Ejdemyr, S., Kramon, E., and Robinson, A.~L. (2018). Segregation, ethnic favoritism, and the strategic targeting of local public goods. \textit{Comparative Political Studies}, 51(9):1111--1143.
+
+\bibitem[{Ertan(2019)}]{ertan2019}
+Ertan, M. (2019). The latent politicization of Alevism: The affiliation between Alevis and leftist politics (1960--1980). \textit{Middle Eastern Studies}, 55(6):932--944.
+
+\bibitem[{Franck and Rainer(2012)}]{franck2012}
+Franck, R. and Rainer, I. (2012). Does the leader's ethnicity matter? Ethnic favoritism, education, and health in Sub-Saharan Africa. \textit{American Political Science Review}, 106(2):294--325.
+
+\bibitem[{General Directorate of Population and Citizenship Affairs(2026)}]{nvi}
+General Directorate of Population and Citizenship Affairs (2026). National Address Database: villages and their attached settlement units. Accessed 2026.
+
+\bibitem[{Gibson and Olivia(2010)}]{gibson2010}
+Gibson, J. and Olivia, S. (2010). The effect of infrastructure access and quality on non-farm enterprises in rural Indonesia. \textit{World Development}, 38(5):717--726.
+
+\bibitem[{Google(2026)}]{google2026}
+Google (2026). Routes API, \texttt{computeRoutes} method. Routes and free-flow durations retrieved 25 May 2026. \url{https://developers.google.com/maps/documentation/routes}.
+
+\bibitem[{Government of India(2006)}]{goi2006}
+Government of India (2006). \textit{Social, Economic and Educational Status of the Muslim Community of India: A Report}. Prime Minister's High Level Committee (Sachar Committee), Cabinet Secretariat, New Delhi.
+
+\bibitem[{Hodler and Raschky(2014)}]{hodler2014}
+Hodler, R. and Raschky, P.~A. (2014). Regional favoritism. \textit{Quarterly Journal of Economics}, 129(2):995--1033.
+
+\bibitem[{Huillery(2009)}]{huillery2009}
+Huillery, E. (2009). History matters: The long-term impact of colonial public investments in French West Africa. \textit{American Economic Journal: Applied Economics}, 1(2):176--215.
+
+\bibitem[{İzzettin Doğan and Others v. Turkey(2016)}]{dogan2016}
+\textit{İzzettin Doğan and Others v. Turkey} [GC] (2016). European Court of Human Rights, no.~62649/10, 26 April 2016.
+
+\bibitem[{Jedwab and Storeygard(2022)}]{jedwab2022}
+Jedwab, R. and Storeygard, A. (2022). The average and heterogeneous effects of transportation investments: Evidence from Sub-Saharan Africa 1960--2010. \textit{Journal of the European Economic Association}, 20(1):1--38.
+
+\bibitem[{Karakaya-Stump(2020)}]{karakaya2020}
+Karakaya-Stump, A. (2020). \textit{The Kizilbash/Alevis in Ottoman Anatolia: Sufism, Politics and Community}. Edinburgh: Edinburgh University Press.
+
+\bibitem[{Kenanoğlu(2019)}]{kenanoglu2019}
+Kenanoğlu, A. (2019). Alevi köyleri listesi [List of Alevi villages]. Draft, 24 November 2019. \url{https://alikenanoglu.net/alevi-koyleri-listesi}. Accessed May 2026.
+
+\bibitem[{KONDA(2006)}]{konda2006}
+KONDA (2006). \textit{Social Structure Survey 2006}. Istanbul: KONDA Research and Consultancy.
+
+\bibitem[{Kramon and Posner(2013)}]{kramon2013}
+Kramon, E. and Posner, D.~N. (2013). Who benefits from distributive politics? How the outcome one studies affects the answer one gets. \textit{Perspectives on Politics}, 11(2):461--474.
+
+\bibitem[{Kruks-Wisner(2018)}]{kruks2018}
+Kruks-Wisner, G. (2018). \textit{Claiming the State: Active Citizenship and Social Welfare in Rural India}. Cambridge: Cambridge University Press.
+
+\bibitem[{Lee(2018)}]{lee2018}
+Lee, A. (2018). Ethnic diversity and ethnic discrimination: Explaining local public goods provision. \textit{Comparative Political Studies}, 51(10):1351--1383.
+
+\bibitem[{Lord(2018)}]{lord2018}
+Lord, C. (2018). \textit{Religious Politics in Turkey: From the Birth of the Republic to the AKP}. Cambridge: Cambridge University Press.
+
+\bibitem[{Luca and Rodríguez-Pose(2015)}]{luca2015}
+Luca, D. and Rodríguez-Pose, A. (2015). Distributive politics and regional development: Assessing the territorial distribution of Turkey's public investment. \textit{Journal of Development Studies}, 51(11):1518--1540.
+
+\bibitem[{Luxen and Vetter(2011)}]{osrm}
+Luxen, D. and Vetter, C. (2011). Real-time routing with OpenStreetMap data. In \textit{Proceedings of the 19th ACM SIGSPATIAL International Conference on Advances in Geographic Information Systems}, pages 513--516.
+
+\bibitem[{Mansur Yalçın and Others v. Turkey(2014)}]{yalcin2014}
+\textit{Mansur Yalçın and Others v. Turkey} (2014). European Court of Human Rights, no.~21163/11, 16 September 2014.
+
+\bibitem[{Marschall et~al.(2016)Marschall, Aydoğan, and Bulut}]{marschall2016}
+Marschall, M., Aydoğan, A., and Bulut, A.~T. (2016). Does housing create votes? Explaining the electoral success of the AKP in Turkey. \textit{Electoral Studies}, 42:201--212.
+
+\bibitem[{Ministry of Interior(2018)}]{ypk2018}
+Ministry of Interior (2018). 2018 yılı KÖYDES uygulaması [The 2018 KÖYDES programme]. Letter of the General Directorate of Local Authorities, 27 March 2018, issued under High Planning Council decision no.~2018/6 of 23 March 2018. Reproduced at \url{https://www.memurlar.net/haber/737522/ypk-koydes-odeneklerinin-dagitilmasini-onayladi.html}.
+
+\bibitem[{NASA JPL(2013)}]{srtm}
+NASA JPL (2013). \textit{NASA Shuttle Radar Topography Mission Global 1 arc second}. NASA EOSDIS Land Processes DAAC. \url{https://doi.org/10.5067/MEaSUREs/SRTM/SRTMGL1.003}.
+
+\bibitem[{Nişanyan(2026)}]{nisanyan}
+Nişanyan, S. (2026). \textit{Index Anatolicus}. \url{https://www.nisanyanmap.com}. Accessed 2026.
+
+\bibitem[{OpenStreetMap contributors(2026)}]{osm}
+OpenStreetMap contributors (2026). OpenStreetMap data for Turkey. \url{https://www.openstreetmap.org}.
+
+\bibitem[{Oster(2019)}]{oster2019}
+Oster, E. (2019). Unobservable selection and coefficient stability: Theory and evidence. \textit{Journal of Business \& Economic Statistics}, 37(2):187--204.
+
+\bibitem[{Perra(2026)}]{perra2026}
+Perra, E. (2026). Road to division: Ethnic favoritism and road infrastructure in Ethiopia. \textit{Journal of Comparative Economics}, 54(2):350--366.
+
+\bibitem[{Provincial Special Administrations(2026)}]{inventories}
+Provincial Special Administrations of Tokat, Sivas, Erzincan and Amasya (2026). Village road inventories, ArcGIS REST services. Tokat: \url{https://cbs.tokatozelidaresi.gov.tr/arcgis/rest/services/WEBGIS/WEBGISKOYDESFACCESS/MapServer/54}; Sivas: \url{https://cbs.sivasilozelidaresi.gov.tr/server/rest/services/PORTAL/YOLAGI/FeatureServer/6}; Erzincan: \url{https://cbs.erzincanilozelidaresi.gov.tr/servergis/rest/services/UYGULAMA/ULASIMBILGISISTEMI_NEW/MapServer/2}; Amasya: \url{http://cbs.amasyaozelidare.gov.tr/server/rest/services/YOLBILGI/MapServer/6}. Downloaded June 2026 (Tokat, Sivas, Erzincan) and November 2026 (Amasya).
+
+\bibitem[{Şirin(2013)}]{sirin2013}
+Şirin, Ç.~V. (2013). Analyzing the determinants of group identity among Alevis in Turkey: A national survey study. \textit{Turkish Studies}, 14(1):74--91.
+
+\bibitem[{Stokes et~al.(2013)Stokes, Dunning, Nazareno, and Brusco}]{stokes2013}
+Stokes, S.~C., Dunning, T., Nazareno, M., and Brusco, V. (2013). \textit{Brokers, Voters, and Clientelism: The Puzzle of Distributive Politics}. Cambridge: Cambridge University Press.
+
+\bibitem[{Supreme Election Council(2011)}]{ysk2011}
+Supreme Election Council (2011). Ballot-box results of the general election of 12 June 2011.
+
+\bibitem[{Supreme Election Council(2023)}]{ysk2023}
+Supreme Election Council (2023). Ballot-box results of the parliamentary general election of 14 May 2023.
+
+\bibitem[{Temel(2022)}]{temel2022}
+Temel, F. (2022). `It's because we are Alevis': Villages visited by thousands every year denied asphalt roads. \textit{Bianet}, 28 June 2022.
+
+\bibitem[{Turkish Grand National Assembly(2019)}]{tbmm2019}
+Turkish Grand National Assembly (2019). General Assembly minutes, 27th term, 3rd legislative year, 14th sitting, 6 November 2019.
+
+\bibitem[{TurkStat(2025)}]{adnks}
+TurkStat (2025). Address-Based Population Registration System: village populations, 2008--2024. Ankara: Turkish Statistical Institute.
+
+\bibitem[{van Bruinessen(1996)}]{vanbruinessen1996}
+van Bruinessen, M. (1996). Kurds, Turks and the Alevi revival in Turkey. \textit{Middle East Report}, 200:7--10.
+
+\end{thebibliography}
+
+
+\clearpage
+\appendix
+\setstretch{1.3}
+
+\section{Design and inference}\label{app:design}
+
+\textbf{Functional form.} I compared four forms by prediction error: travel time in seconds, log travel time with route length in levels, log travel time with route length in logs (log-log), and seconds per kilometre. The comparison uses comparison villages held out from the fit, under two schemes: five random folds within each district, and leaving out in turn the comparison villages in each compass quadrant around the district centre. The log-log form, used throughout, has a root mean squared error of 157 seconds, compared with 198 for time in seconds, and its errors do not drift with distance: the seconds form misses villages within 5~km of their centre by about a minute on average, the log-log form by 9 seconds. Reweighting held-out comparison villages to the covariate distribution of Alevi villages gives a mean error of $-0.08$ (SE 0.13) in the units of Table~\ref{tab:time}.
+
+\textbf{Specification curve.} Across 128 combinations of the control blocks the estimate is positive in every one; in the 64 that include route length it ranges from 1.7 to 3.6 and is significant in all.
+
+\textbf{Inference.} The wild cluster bootstrap gives $p<.001$ with district clusters and $p=.008$ with province clusters. Conley standard errors with cutoffs from 50 to 200~km lie between 0.43 and 0.52. A within-district permutation test gives $p<.001$, also when labels are permuted only among nearby villages. Leaving out one province at a time gives estimates between 1.53 and 2.30 (all $p\le.004$), and one district at a time between 1.86 and 2.14. Leaving out together the five provinces of the 1987 state-of-emergency region gives 2.11 (SE 0.49; Table~\ref{tab:variants}). For the surface estimates of Table~\ref{tab:surface}, with 43 district clusters, the wild cluster bootstrap gives $p\le.002$ in every row.
+
+\textbf{Sensitivity.} I treat district fixed effects and route length as baseline controls and measure $R^2$ on the variation they leave, of which the full model explains 0.66. If unobservables could account for all the rest ($R^2_{\max}=1$), selection on them would have to be 2.6 times as strong as selection on the observed controls to remove the estimate \citep{oster2019}; with $R^2_{\max}=1.3\times0.66=0.85$, 4.5 times. The robustness value \citep{cinelli2020} is 7.1 percent. Benchmarked against observed controls, a confounder as strong as the curvature controls would lower the estimate to 1.91, one as strong as site terrain to 1.95, and one as strong as all route geometry to 1.00.
+
+\section{Travel-time variants}\label{app:variants}
+
+Table~\ref{tab:variants} collects the variants of the travel-time estimate. A regression pooled over both groups lets Alevi villages shape the relation between geography and travel time against which they are judged, so the prediction rows fit the model on comparison villages only, check it on comparison villages held out from the fit, and then predict each Alevi village's travel time. The estimate rests on districts with many comparison villages. In districts with fewer than ten comparison villages, about 70 percent of Alevi villages lie outside the range of their district's comparison villages on route length and climb, against 8 percent elsewhere, so the counterfactual there is an extrapolation. Pairs of an Alevi village and its nearest comparison village on the same road share about nine tenths of their route. On the shared part the comparison village uses the same road, which is itself less often paved (Appendix~\ref{app:measurement}), so the pair difference reflects only the final stretch to each village, and a small estimate for these pairs is expected. The OSRM gap comes from the mix of road classes (Section~\ref{sec:time}); within a class OSRM gives both groups the same speed.
+
+Figure~\ref{fig:connector} shows the travel-time gap by the share of the trip on the village's connecting road, with the arterial network defined to include secondary roads.
+
+\setcounter{figure}{0}\renewcommand{\thefigure}{B\arabic{figure}}
+\begin{figure}[H]\setstretch{1.0}
+\centering
+\includegraphics[width=0.66\linewidth]{figs/fig3_connector.pdf}
+\caption{Travel-time gap by share of the trip on the village's connecting road}
+\label{fig:connector}
+\tnote{Villages divided into thirds by the share of the route that runs on roads off the arterial network (OpenStreetMap motorway, trunk, primary and secondary roads). Estimates from the specification of Table~\ref{tab:time}, column~3, with separate Alevi coefficients by third; bars are 95\% confidence intervals. With secondary roads counted as connecting roads, the thirds give 1.00 (SE 0.69), 2.76 (0.83) and 1.69 (0.83), and the difference between the top and bottom thirds is 0.69 (SE 1.05).}
+\end{figure}
+
+\setcounter{table}{0}\renewcommand{\thetable}{B\arabic{table}}
+\begin{table}[p]\setstretch{1.0}
+\centering
+\caption{Variants of the travel-time estimate}
+\label{tab:variants}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lcc}
+\toprule
+ & Estimate & Units \\
+\midrule
+Baseline (Table~\ref{tab:time}, column 3) & 2.03 (0.49) & 7,479 villages \\
+Seconds specification & 34.9 s (14.3) & 7,479 villages \\
+Per-kilometre specification & 1.55 s/km (0.38) & 7,479 villages \\
+OSRM travel time, OSRM route controls & 2.48 (0.74) & 7,478 villages \\[3pt]
+Predicted from comparison villages, $\geq$10 per district & 1.77 [0.45, 2.96] & 1,273 Alevi villages \\
+\quad all districts & 0.99 [$-0.92$, 2.70] & 1,695 Alevi villages \\
+Counterfactual, districts with 1--9 comparison villages & $-1.4$ (2.8) & 422 Alevi villages \\
+\quad 10--29 comparison villages & 0.1 (1.4) & 348 Alevi villages \\
+\quad 30 or more comparison villages & 2.4 (0.6) & 925 Alevi villages \\[3pt]
+Matched pairs within district & 1.52 (0.62) & 815 pairs \\
+Nearest comparison village within 5 km, same road & 0.27 (0.25) & 656 pairs \\
+Nearest comparison village within 10 km, different road & 2.35 (1.16) & 356 pairs \\
+Alevi villages with a comparison village within 5 km & 1.48 (0.48) & 828 Alevi villages \\
+Alevi villages with none within 5 km & 3.04 (0.72) & 976 Alevi villages \\[3pt]
+Districts in the lowest third by Alevi share & 1.96 (1.42) & 75 Alevi villages \\
+\quad middle third & 1.48 (0.62) & 380 Alevi villages \\
+\quad highest third & 2.47 (0.75) & 1,240 Alevi villages \\
+Same district and 20~km grid cell & 1.64 (0.42) & 3,589 villages \\
+Same district and 10~km grid cell & 1.52 (0.42) & 2,021 villages \\[3pt]
+Excluding the 1987 state-of-emergency provinces & 2.11 (0.49) & 6,224 villages \\[3pt]
+255 possibly unlisted villages kept as comparisons & 1.82 (0.47) & 7,734 villages \\
+255 possibly unlisted villages, own group & 1.67 (0.70) & 255 villages \\
+278 uncorroborated listed villages, own group & 0.01 (0.61) & 278 villages \\[3pt]
+Non-Alevi villages, CHP 30\% or more, 2011 & $-0.33$ (0.47) & 563 of 6,965 \\
+\quad 20\% or more & $-0.20$ (0.51) & 924 of 6,965 \\
+\quad 40\% or more & $-0.80$ (0.57) & 340 of 6,965 \\
+\quad 50\% or more & $-1.01$ (0.91) & 200 of 6,965 \\
+\quad 30\% or more, 2023 & 0.22 (0.48) & 541 of 7,019 \\
+\quad 30\% or more, 2011, shared districts & 0.06 (0.61) & 343 of 2,814 \\
+\bottomrule
+\end{tabular}
+\tnote{Log travel time $\times$ 100 unless stated. District fixed effects and the controls of Table~\ref{tab:time}, column~3; standard errors clustered by district. Prediction and counterfactual rows use a model fitted on comparison villages only and leave out the 109 Alevi villages in districts with no comparison village; intervals in brackets come from a district-clustered bootstrap that re-fits the model in each draw. Pair rows are differences within pairs, adjusted for differences in the controls. Grid-cell rows replace district fixed effects with district-by-cell fixed effects and keep cells with both groups; with district fixed effects the same villages give 2.30 (20~km) and 2.22 (10~km). Own-group rows add the stated villages to the main sample with an indicator of their own (7,734 and 7,757 villages). The last six rows are the coefficient on non-Alevi villages above the stated CHP vote share, estimated jointly with the Alevi coefficient; units give the number of such villages and the sample. The last row keeps the 61 districts that contain both Alevi villages and non-Alevi villages where the CHP took at least 30 percent.}
+\end{table}
+
+
+
+\FloatBarrier
+\section{Measurement}\label{app:measurement}
+
+\textbf{Classification.} A village on Kenanoğlu's list is Alevi if a settlement tagged Alevi in \textit{Index Anatolicus} lies within 1.5~km of its geocoded location. The 278 listed villages without such a match are left out of the main analysis; in 2011 the CHP took an average of 30 percent of the vote there, compared with 79 percent in corroborated Alevi villages and 10 percent in comparison villages. Kept as a separate group, they show no travel-time gap (0.0, SE 0.61) and a paved share near the village 9.3 points lower (SE 3.8; 67 villages). A comparison village is left out if it lies within 1.5~km of a Nişanyan-tagged Alevi settlement, or shares the name of one in the same province within 10~km (255 villages). In 2011 the CHP took 39 percent and the AKP 45 percent of the vote in these villages, compared with 79 and 10 percent in corroborated Alevi villages and 10 and 70 percent in comparison villages.
+
+\textbf{Sample flow.} The Kenanoğlu list has 4,488 entries, one of which has no district or village name; 3,057 were located at the settlement level, 2,096 of them in non-metropolitan provinces, and 2,092 of these have a route to their district centre. Four non-metropolitan provinces with listed villages have none located: Bolu (7 listed), Isparta (5), Kırşehir (2) and Batman (1). The 2024 register lists 6,202 other villages in the 160 districts that contain a located Alevi village. Of these, 159 were dropped because they lay within 100~m of a listed village or were placed at the district centre, and 5,939 of the rest were located and have a route. Routes of 2~km or less are dropped in both groups (10 Alevi and 9 comparison villages), since these villages adjoin the district centre. The classification rule then removes the 278 uncorroborated listed villages and the 255 possibly Alevi comparison villages, leaving 1,804 Alevi and 5,675 comparison villages in 159 districts; one district drops out because it has no comparison village and none of its 15 listed villages is corroborated. Of these districts, 128 contain both groups, 27 only comparison villages and 4 only Alevi villages.
+
+\textbf{Route overlay.} Each route is sampled every 50~m and each inventory segment every 25~m; a route point takes the surface of the nearest segment within 100~m. Paved means bituminous, concrete or paving stone; unpaved means stabilised, graded or earth. Surface codes differ by province and are mapped separately. Streets inside villages are dropped where the inventory distinguishes them (Tokat, Amasya). A village receives a measure if at least 0.3~km of its route is matched, which 98 percent of Alevi and 99 percent of comparison villages do. Tolerances of 50 and 150~m give $-6.8$ and $-6.3$ points for the whole route; dropping one province at a time gives $-5.7$ to $-7.1$ for the whole route and $-9.8$ to $-13.1$ near the village. Table~\ref{tab:province} also reports an alternative linkage that assigns each segment to the nearest village within 2.5~km. In Tokat, where the inventory names a village for most segments, that rule agrees with the named village for only 14 percent of road length, which is why the route overlay is preferred.
+
+\setcounter{table}{0}\renewcommand{\thetable}{C\arabic{table}}
+\begin{table}[H]\setstretch{1.0}
+\centering
+\caption{Paved share of village roads by province: Alevi difference in percentage points}
+\label{tab:province}
+\small
+\begin{tabular}{lccc}
+\toprule
+ & \multicolumn{2}{c}{Route overlay} & Nearest-village \\
+\cmidrule(lr){2-3}
+ & Whole route & Five km nearest & assignment \\
+\midrule
+Four provinces & $-6.6$ (1.5) & $-12.0$ (2.3) & $-13.2$ (2.6) \\
+Tokat & $-8.0$ (2.9) & $-11.7$ (3.8) & $-15.1$ (4.6) \\
+Sivas & $-7.7$ (2.8) & $-14.2$ (3.7) & $-13.4$ (4.5) \\
+Erzincan & $-3.6$ (2.5) & $-11.3$ (4.6) & $-17.3$ (5.2) \\
+Amasya & $-2.5$ (1.5) & $-2.4$ (1.9) & $-8.0$ (6.1) \\
+\bottomrule
+\end{tabular}
+\tnote{District fixed effects and the controls of Section~\ref{sec:strategy}; standard errors clustered by district. Nearest-village assignment gives each inventory segment to the nearest village within 2.5~km, among all villages of the province, and covers 91 percent of Alevi and 93 percent of comparison villages.}
+\end{table}
+
+\textbf{Road users and segments.} The routes of all 9,037 villages for which a route was retrieved, including excluded and metropolitan villages, are overlaid on a 100~m grid, so that a road's users are not limited to the sample. The users of a stretch of road are the villages whose routes pass through the same cells; their population comes from the 2024 register, with the province's median for villages without a record. The segment analysis takes the 4,523 inventory segments (10,005~km) that lie on the route of at least one sample village, classifies each as used only by Alevi villages, only by comparison villages, or by both (villages with a route but outside the analysis sample count as users and do not enter the classification; 13 percent of Alevi-only segments, 15 percent of their length, also have such a user, and dropping every segment that does gives $-16.3$, SE 3.3, in the specification with segment terrain), and regresses whether it is paved on these groups with district fixed effects, the log number and population of users, the log distance from the villages and the log segment length, weighting by length. The segment's terrain comes from SRTM elevations sampled every 30~m along it: mean elevation, climb per kilometre (the sum of absolute elevation changes between points 150~m apart, divided by length) and the steepest grade over 90~m, which the 30 segments shorter than 100~m lack, leaving 4,493. Within districts, segments used only by Alevi villages lie 47~m higher (SE 25) and climb 5.9~m more per kilometre (SE 1.9) than segments used only by other villages. Adding these terms changes the Alevi-only coefficient from $-17.8$ (SE 3.9) to $-15.9$ (SE 3.4) and the coefficient on shared segments from $-9.3$ to $-9.5$. Segments used by both groups are paved as often as those used only by other villages (82 percent), but they serve far more villages, and given their use they are less often paved ($-9.5$, SE 2.7). The deficit may thus extend to roads that Alevi villages share with others, or such segments may lie in places the district fixed effects do not capture. Between an Alevi village and its nearest comparison village on the same road, the five kilometres nearest the Alevi village are 7.4 points less paved within 10~km (SE 2.7) and 5.0 points within 5~km (SE 2.7).
+
+\textbf{Google's speeds and recorded surface.} For 1,670 villages in the four provinces I retrieved the steps of each route, with their distance and free-flow duration, placed them along the route by cumulative distance, and kept the 3,374 steps of at least 300~m that lie at least 80 percent on inventoried village road. Regressing log speed on the paved share with log length, log curvature, log distance from the village and district fixed effects gives 11.2 (SE 2.3); with village fixed effects, 11.9 (SE 4.7). Steps off the inventoried network show no detectable Alevi difference ($-0.5$, SE 1.4). Holding fixed the shares of the route on paved and unpaved village road lowers the four-province travel-time gap from 2.75 to 1.79 percent, and splitting the paved share into surface dressing, hot-mix asphalt or concrete, and other paved surfaces lowers it to 1.57 (SE 0.57); per point of route share, unpaved road adds 0.41 percent to travel time, surface dressing 0.22 and hot-mix asphalt or concrete 0.14, relative to road outside the inventories. Both shares come from the inventories, so this decomposes the travel-time gap; it does not confirm the surface gap independently.
+
+\textbf{Metropolitan provinces.} Villages are those on the 2012 village register, the last before they became neighbourhoods, geocoded and routed in the same way. The same classification rule removes 231 uncorroborated Alevi villages and 147 possibly unlisted ones, leaving 6,430 villages, 591 of them Alevi, in 155 districts of 21 provinces. Hatay, Adana and Mersin are left out because most Alevis there are Arab Alevis.
+
+\textbf{Provinces and dates.} The 34 provinces are Adıyaman, Afyonkarahisar, Aksaray, Amasya, Ardahan, Bayburt, Bilecik, Bingöl, Burdur, Çanakkale, Çankırı, Çorum, Düzce, Edirne, Elazığ, Erzincan, Giresun, Gümüşhane, Karaman, Kars, Kırıkkale, Kırklareli, Kütahya, Muş, Nevşehir, Niğde, Sinop, Sivas, Tokat, Tunceli, Uşak, Yalova, Yozgat and Zonguldak. Routes and travel times were retrieved on 25 May 2026 for a departure at noon on 1 June 2026. The inventories were downloaded in June 2026 (Tokat, Sivas, Erzincan) and November 2026 (Amasya); none of them dates the works it records.
+
+\begin{table}[H]\setstretch{1.0}
+\centering
+\caption{Alevi and comparison villages}
+\label{tab:groups}
+\small
+\begin{tabular}{lccc}
+\toprule
+ & Alevi & Comparison & Within-district difference \\
+\midrule
+Population, 2024 (median; difference in log $\times$ 100) & 68 & 142 & $-31.8$ (4.6) \\
+Travel time to district centre (min) & 34.1 & 29.9 & 2.9 (1.3) \\
+Route length (km) & 28.6 & 26.5 & 1.8 (1.2) \\
+Straight-line distance (km) & 17.9 & 17.1 & 1.4 (0.7) \\
+Circuity (route / straight line) & 1.63 & 1.58 & $-0.03$ (0.03) \\
+Elevation gain (m per km) & 15.8 & 13.2 & 0.2 (0.4) \\
+Steepest grade (\%) & 19.6 & 16.5 & 0.8 (0.4) \\
+Turning (degrees per km) & 154 & 131 & 4.7 (3.8) \\
+Village elevation (m) & 1,344 & 1,043 & 48 (14) \\
+Slope at the village (degrees) & 7.4 & 6.5 & 0.4 (0.2) \\
+CHP vote share, 2011 (\%) & 79.4 & 10.4 & 74.1 (1.8) \\
+Villages & 1,804 & 5,675 & \\
+\bottomrule
+\end{tabular}
+\tnote{Means unless stated. The last column is the Alevi minus comparison difference with district fixed effects, standard errors clustered by district; for population it is the difference in log population $\times$ 100. Population is recorded for 7,296 villages and votes for 6,965. The steepest grade differs here but not once straight-line distance and site terrain are held fixed (Section~\ref{sec:strategy}).}
+\end{table}
+
+\end{document}

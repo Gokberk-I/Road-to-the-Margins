@@ -1,0 +1,34 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+# data are not distributed (see README)
+data/
+cikti/
+medas_data/
+notlar/
+*.csv
+*.parquet
+*.pkl
+*.jsonl
+*.geojson
+*.gpkg
+*.shp
+*.xls
+*.xlsx
+*.tif
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+
+# internal working notes (superseded results)
+scripts/outcome/access_time/osrm/README_osrm.md
+scripts/scope/anayol_mesafe/README_mekanizma.md
+scripts/outcome/access_time/make_fig1_district_tekrenk.py
+analysis/50_cbs_cek.py
